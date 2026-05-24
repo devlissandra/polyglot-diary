@@ -1,0 +1,109 @@
+.missao-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 52px;
+  
+    h2 { font-size: 1.6rem; color: var(--crimson-deep); margin-bottom: 14px; }
+  
+    p {
+      color: var(--graphite);
+      line-height: 1.8;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      max-width: 580px;
+      strong { color: var(--crimson); }
+    }
+  }
+  
+  .missao-flags { display: flex; gap: 10px; font-size: 3rem; flex-shrink: 0; }
+  
+  .valores-section { margin-bottom: 52px; }
+  
+  .section-title { font-size: 1.8rem; color: var(--crimson-deep); margin-bottom: 8px; }
+  
+  .valores-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  
+  .valor-card {
+    text-align: center;
+    padding: 32px 24px;
+    h3 { font-size: 1.15rem; color: var(--crimson-deep); margin-bottom: 10px; }
+    p { font-size: 0.88rem; color: var(--graphite); line-height: 1.6; }
+  }
+  
+  .valor-icone { font-size: 2.4rem; display: block; margin-bottom: 14px; }
+  
+  .equipe-section { margin-bottom: 52px; }
+  
+  .equipe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    button { display: flex; align-items: center; gap: 6px; }
+  }
+  
+  .equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  
+  .membro-card { text-align: center; padding: 32px 24px 24px; position: relative; }
+  
+  .membro-actions {
+    position: absolute; top: 12px; right: 12px;
+    display: flex; gap: 2px; opacity: 0; transition: opacity 0.2s;
+  }
+  
+  .membro-card:hover .membro-actions { opacity: 1; }
+  .btn-edit { color: var(--crimson) !important; }
+  
+  .membro-avatar {
+    font-size: 3.5rem; margin-bottom: 14px; width: 72px; height: 72px;
+    background: var(--parchment); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px; border: 2px solid var(--parchment-dark);
+  }
+  
+  .membro-nome { font-size: 1.2rem; color: var(--ink); margin-bottom: 6px; }
+  
+  .membro-cargo {
+    display: inline-block; font-size: 0.8rem;
+    background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
+    color: white; padding: 3px 14px; border-radius: 20px; margin-bottom: 14px;
+  }
+  
+  .membro-descricao {
+    font-size: 0.85rem; color: var(--graphite); line-height: 1.6;
+    margin-bottom: 14px; font-style: italic;
+  }
+  
+  .membro-bandeiras { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; font-size: 1.3rem; }
+  
+  .loading-state {
+    padding: 32px 0; text-align: center; color: var(--muted);
+    p { margin-top: 12px; font-size: 0.9rem; }
+  }
+  
+  .empty-state {
+    text-align: center; padding: 64px 24px; color: var(--muted);
+    .empty-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+    p { margin-bottom: 24px; }
+  }
+  
+  .form-section { margin-top: 48px; border-top: 3px solid var(--crimson); }
+  .form-title { font-size: 1.6rem; color: var(--crimson-deep); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  mat-form-field { width: 100%; margin-bottom: 8px; }
+  .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+  
+  @media (max-width: 768px) {
+    .missao-section { flex-direction: column; }
+    .valores-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .membro-actions { opacity: 1; }
+    .equipe-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }

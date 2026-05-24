@@ -1,0 +1,125 @@
+<div class="page-container">
+    <p class="page-subtitle">Conheça o projeto e as pessoas por trás dele</p>
+    <h1 class="page-title">Quem Somos</h1>
+    <div class="divider-line"></div>
+  
+    <!-- Missão -->
+    <section class="missao-section card">
+      <div class="missao-text">
+        <h2>Nossa Missão</h2>
+        <p>
+          O <strong>Diário Políglota</strong> nasceu da crença de que aprender idiomas
+          transforma vidas. Criamos um espaço elegante e funcional onde cada
+          estudante pode registrar sua jornada, acompanhar o progresso e manter
+          a motivação alta — um dia de cada vez.
+        </p>
+        <p>
+          Seja você aprendendo Japonês para entender mangás, Francês para uma
+          viagem dos sonhos ou Mandarim por curiosidade — este é o seu diário.
+        </p>
+      </div>
+      <div class="missao-flags">
+        <span>🌏</span><span>🌍</span><span>🌎</span>
+      </div>
+    </section>
+  
+    <!-- Valores -->
+    <section class="valores-section">
+      <h2 class="section-title">Nossos Valores</h2>
+      <div class="divider-line"></div>
+      <div class="valores-grid">
+        <div class="valor-card card" *ngFor="let v of valores">
+          <span class="valor-icone">{{ v.icone }}</span>
+          <h3>{{ v.titulo }}</h3>
+          <p>{{ v.texto }}</p>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Equipe -->
+    <section class="equipe-section">
+      <div class="equipe-header">
+        <div>
+          <h2 class="section-title">Nossa Equipe</h2>
+          <div class="divider-line"></div>
+        </div>
+        <button mat-raised-button class="btn-primary" (click)="abrirForm()">
+          <mat-icon>person_add</mat-icon> Adicionar Membro
+        </button>
+      </div>
+  
+      <div class="loading-state" *ngIf="carregando">
+        <mat-progress-bar mode="indeterminate" color="warn"></mat-progress-bar>
+        <p>Carregando equipe...</p>
+      </div>
+  
+      <div class="equipe-grid" *ngIf="!carregando && equipe.length > 0">
+        <div class="membro-card card" *ngFor="let m of equipe">
+          <div class="membro-actions">
+            <button mat-icon-button class="btn-edit" (click)="abrirForm(m)" matTooltip="Editar">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button class="btn-danger" (click)="deletar(m.id)" matTooltip="Remover">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+          <div class="membro-avatar">{{ m.foto_inicial }}</div>
+          <h3 class="membro-nome">{{ m.nome }}</h3>
+          <span class="membro-cargo">{{ m.cargo }}</span>
+          <p class="membro-descricao" *ngIf="m.descricao">{{ m.descricao }}</p>
+          <div class="membro-bandeiras" *ngIf="m.bandeiras">
+            <span *ngFor="let b of m.bandeiras.split('')">{{ b }}</span>
+          </div>
+        </div>
+      </div>
+  
+      <div class="empty-state" *ngIf="!carregando && equipe.length === 0">
+        <span class="empty-icon">👥</span>
+        <p>Nenhum membro cadastrado ainda.</p>
+        <button mat-raised-button class="btn-primary" (click)="abrirForm()">Adicionar primeiro membro</button>
+      </div>
+    </section>
+  
+    <!-- Formulário -->
+    <div id="equipe-form" class="form-section card" *ngIf="mostrarForm">
+      <h2 class="form-title">{{ editando ? 'Editar Membro' : 'Novo Membro' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="salvar()">
+        <div class="form-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Nome completo</mat-label>
+            <input matInput formControlName="nome" placeholder="ex: Ana Luiza">
+            <mat-error *ngIf="form.get('nome')?.hasError('required')">Nome é obrigatório</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Cargo / Função</mat-label>
+            <input matInput formControlName="cargo" placeholder="ex: Desenvolvedora">
+            <mat-error *ngIf="form.get('cargo')?.hasError('required')">Cargo é obrigatório</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Avatar (emoji)</mat-label>
+            <mat-select formControlName="fotoInicial">
+              <mat-option *ngFor="let a of avatares" [value]="a">{{ a }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Bandeiras dos idiomas (emojis)</mat-label>
+            <input matInput formControlName="bandeiras" placeholder="ex: 🇧🇷🇫🇷🇯🇵">
+            <mat-hint>Cole os emojis de bandeira um após o outro</mat-hint>
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="fill">
+          <mat-label>Descrição</mat-label>
+          <textarea matInput formControlName="descricao" rows="3"
+            placeholder="Conte um pouco sobre este membro..."></textarea>
+        </mat-form-field>
+        <div class="form-actions">
+          <button type="button" mat-stroked-button class="btn-ghost" (click)="fecharForm()">Cancelar</button>
+          <button type="submit" mat-raised-button class="btn-primary" [disabled]="form.invalid">
+            {{ editando ? 'Salvar alterações' : 'Adicionar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

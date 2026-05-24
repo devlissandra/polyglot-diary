@@ -1,0 +1,93 @@
+<div class="page-container">
+  <p class="page-subtitle">Suas palavras e expressões favoritas</p>
+  <h1 class="page-title">Vocabulário</h1>
+  <div class="divider-line"></div>
+
+  <div class="filtros">
+    <button class="filtro-btn" [class.ativo]="filtroIdiomaId === null" (click)="filtrar(null)">Todos</button>
+    <button class="filtro-btn" *ngFor="let id of idiomas" [class.ativo]="filtroIdiomaId === id.id" (click)="filtrar(id.id)">
+      {{ id.bandeira }} {{ id.nome }}
+    </button>
+  </div>
+
+  <div class="top-actions">
+    <button mat-raised-button class="btn-primary" (click)="abrirForm()">
+      <mat-icon>add</mat-icon> Nova Palavra
+    </button>
+  </div>
+
+  <div class="vocab-grid" *ngIf="vocabularios.length > 0; else vazio">
+    <div class="vocab-card card" *ngFor="let v of vocabularios">
+      <div class="vocab-top">
+        <div class="vocab-header">
+          <span class="vocab-bandeira">{{ getBandeira(getIdiomaId(v)) }}</span>
+          <span class="vocab-categoria">{{ v.categoria }}</span>
+        </div>
+        <div class="vocab-actions">
+          <button mat-icon-button class="btn-edit" (click)="abrirForm(v)" matTooltip="Editar">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button class="btn-danger" (click)="deletar(v.id)" matTooltip="Remover">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="vocab-main">
+        <span class="palavra">{{ v.palavra }}</span>
+        <span class="traducao">{{ v.traducao }}</span>
+      </div>
+      <p class="exemplo" *ngIf="v.exemplo"><em>{{ v.exemplo }}</em></p>
+      <p class="vocab-idioma-nome">{{ getNomeIdioma(getIdiomaId(v)) }}</p>
+    </div>
+  </div>
+
+  <ng-template #vazio>
+    <div class="empty-state">
+      <span class="empty-icon">📖</span>
+      <p>Nenhuma palavra registrada ainda.</p>
+      <button mat-raised-button class="btn-primary" (click)="abrirForm()">Adicionar primeira palavra</button>
+    </div>
+  </ng-template>
+
+  <div id="vocab-form" class="form-section card" *ngIf="mostrarForm">
+    <h2 class="form-title">{{ editando ? 'Editar Palavra' : 'Nova Palavra' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="form-row">
+        <mat-form-field appearance="fill">
+          <mat-label>Idioma</mat-label>
+          <mat-select formControlName="idiomaId">
+            <mat-option *ngFor="let id of idiomas" [value]="id.id">{{ id.bandeira }} {{ id.nome }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Categoria</mat-label>
+          <mat-select formControlName="categoria">
+            <mat-option *ngFor="let c of categorias" [value]="c">{{ c }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="fill">
+          <mat-label>Palavra / Expressão</mat-label>
+          <input matInput formControlName="palavra" placeholder="ex: ありがとう">
+          <mat-error *ngIf="form.get('palavra')?.hasError('required')">Campo obrigatório</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Tradução</mat-label>
+          <input matInput formControlName="traducao" placeholder="ex: Obrigado(a)">
+          <mat-error *ngIf="form.get('traducao')?.hasError('required')">Campo obrigatório</mat-error>
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="fill">
+        <mat-label>Exemplo de uso</mat-label>
+        <input matInput formControlName="exemplo" placeholder="ex: ありがとうございます。">
+      </mat-form-field>
+      <div class="form-actions">
+        <button type="button" mat-stroked-button class="btn-ghost" (click)="fecharForm()">Cancelar</button>
+        <button type="submit" mat-raised-button class="btn-primary" [disabled]="form.invalid">
+          {{ editando ? 'Salvar' : 'Adicionar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

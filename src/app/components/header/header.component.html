@@ -1,0 +1,32 @@
+<header class="site-header">
+    <div class="header-inner">
+      <a routerLink="/" class="brand">
+        <span class="brand-icon">🌍</span>
+        <span class="brand-text">Diário<em>Políglota</em></span>
+      </a>
+  
+      <nav class="main-nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Início</a>
+        <a routerLink="/idiomas" routerLinkActive="active">Meus Idiomas</a>
+        <a routerLink="/vocabulario" routerLinkActive="active">Vocabulário</a>
+        <a routerLink="/cronograma" routerLinkActive="active">Cronograma</a>
+        <a routerLink="/quem-somos" routerLinkActive="active">Quem Somos</a>
+        <a routerLink="/contato" routerLinkActive="active">Contato</a>
+        <a routerLink="/sobre" routerLinkActive="active">Sobre</a>
+      </nav>
+  
+      <button class="hamburger" (click)="menuAberto = !menuAberto" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  
+    <nav class="mobile-nav" [class.open]="menuAberto" (click)="menuAberto = false">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Início</a>
+      <a routerLink="/idiomas" routerLinkActive="active">Meus Idiomas</a>
+      <a routerLink="/vocabulario" routerLinkActive="active">Vocabulário</a>
+      <a routerLink="/cronograma" routerLinkActive="active">Cronograma</a>
+      <a routerLink="/quem-somos" routerLinkActive="active">Quem Somos</a>
+      <a routerLink="/contato" routerLinkActive="active">Contato</a>
+      <a routerLink="/sobre" routerLinkActive="active">Sobre</a>
+    </nav>
+  </header>

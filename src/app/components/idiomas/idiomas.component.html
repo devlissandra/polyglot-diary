@@ -1,0 +1,96 @@
+<div class="page-container">
+    <p class="page-subtitle">Organize os idiomas da sua jornada</p>
+    <h1 class="page-title">Meus Idiomas</h1>
+    <div class="divider-line"></div>
+  
+    <div class="top-actions">
+      <button mat-raised-button class="btn-primary" (click)="abrirForm()">
+        <mat-icon>add</mat-icon> Adicionar Idioma
+      </button>
+    </div>
+  
+    <div class="idioma-grid" *ngIf="idiomas.length > 0; else vazio">
+      <div class="card idioma-card" *ngFor="let idioma of idiomas">
+        <div class="idioma-header">
+          <span class="flag-xl">{{ idioma.bandeira }}</span>
+          <div class="idioma-info">
+            <h3>{{ idioma.nome }}</h3>
+            <span class="nivel-chip" [ngClass]="getNivelClass(idioma.nivel)">{{ idioma.nivel }}</span>
+          </div>
+          <div class="idioma-actions">
+            <button mat-icon-button class="btn-edit" (click)="abrirForm(idioma)" matTooltip="Editar">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button class="btn-danger" (click)="deletar(idioma.id)" matTooltip="Remover">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+        <p class="idioma-meta">🎯 {{ idioma.meta }}</p>
+        <div class="progress-wrap">
+          <mat-progress-bar mode="determinate" [value]="idioma.progresso" color="warn"></mat-progress-bar>
+          <span class="progress-pct">{{ idioma.progresso }}%</span>
+        </div>
+        <p class="idioma-notas" *ngIf="idioma.notas">{{ idioma.notas }}</p>
+        <p class="idioma-data">Iniciado em: {{ idioma.iniciado }}</p>
+      </div>
+    </div>
+  
+    <ng-template #vazio>
+      <div class="empty-state">
+        <span class="empty-icon">🌍</span>
+        <p>Nenhum idioma cadastrado ainda.</p>
+        <button mat-raised-button class="btn-primary" (click)="abrirForm()">Adicionar meu primeiro idioma</button>
+      </div>
+    </ng-template>
+  
+    <div id="idioma-form" class="form-section card" *ngIf="mostrarForm">
+      <h2 class="form-title">{{ editando ? 'Editar Idioma' : 'Novo Idioma' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="salvar()">
+        <div class="form-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Nome do idioma</mat-label>
+            <input matInput formControlName="nome" placeholder="ex: Japonês">
+            <mat-error *ngIf="form.get('nome')?.hasError('required')">Nome é obrigatório</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Bandeira (emoji)</mat-label>
+            <mat-select formControlName="bandeira">
+              <mat-option *ngFor="let b of bandeiras" [value]="b">{{ b }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field appearance="fill">
+            <mat-label>Nível atual</mat-label>
+            <mat-select formControlName="nivel">
+              <mat-option *ngFor="let n of niveis" [value]="n">{{ n }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Progresso (%)</mat-label>
+            <input matInput type="number" formControlName="progresso" min="0" max="100">
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="fill">
+          <mat-label>Meta de aprendizado</mat-label>
+          <input matInput formControlName="meta" placeholder="ex: Assistir animes sem legenda">
+          <mat-error *ngIf="form.get('meta')?.hasError('required')">Meta é obrigatória</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Data de início</mat-label>
+          <input matInput type="date" formControlName="iniciado">
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Anotações pessoais</mat-label>
+          <textarea matInput formControlName="notas" rows="3" placeholder="Observações sobre seu aprendizado..."></textarea>
+        </mat-form-field>
+        <div class="form-actions">
+          <button type="button" mat-stroked-button class="btn-ghost" (click)="fecharForm()">Cancelar</button>
+          <button type="submit" mat-raised-button class="btn-primary" [disabled]="form.invalid">
+            {{ editando ? 'Salvar alterações' : 'Adicionar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

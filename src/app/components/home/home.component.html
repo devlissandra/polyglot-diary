@@ -1,0 +1,71 @@
+<div class="page-container">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Seu diário<br><em>políglota</em></h1>
+        <p>Registre, organize e acompanhe sua jornada de aprendizado de idiomas — com elegância e propósito.</p>
+        <a routerLink="/idiomas" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:8px;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:0.95rem;background:linear-gradient(135deg,#8B1A1A,#5C0E0E);color:#fff;box-shadow:0 2px 12px rgba(139,26,26,0.3);">
+          ✦ Gerenciar Idiomas
+        </a>
+      </div>
+      <div class="hero-flags">
+        <span>🇯🇵</span><span>🇫🇷</span><span>🇩🇪</span>
+        <span>🇪🇸</span><span>🇮🇹</span><span>🇰🇷</span>
+        <span>🇨🇳</span><span>🇷🇺</span><span>🇵🇹</span>
+      </div>
+    </section>
+  
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-value">{{ totalIdiomas }}</span>
+        <span class="stat-label">Idiomas estudados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ totalVocabulos }}</span>
+        <span class="stat-label">Palavras registradas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ totalMinutos }}<small>min</small></span>
+        <span class="stat-label">Total de estudo</span>
+      </div>
+    </section>
+  
+    <section class="section" *ngIf="idiomas.length > 0">
+      <h2 class="section-title">Em andamento</h2>
+      <div class="divider-line"></div>
+      <div class="idioma-cards">
+        <div class="idioma-card card" *ngFor="let id of idiomas">
+          <div class="idioma-card-top">
+            <span class="flag-big">{{ id.bandeira }}</span>
+            <div>
+              <h3>{{ id.nome }}</h3>
+              <span class="nivel-chip" [ngClass]="getNivelClass(id.nivel)">{{ id.nivel }}</span>
+            </div>
+          </div>
+          <p class="meta-text">🎯 {{ id.meta }}</p>
+          <div class="progress-wrap">
+            <mat-progress-bar mode="determinate" [value]="id.progresso" color="warn"></mat-progress-bar>
+            <span class="progress-pct">{{ id.progresso }}%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <section class="section" *ngIf="ultimasSessoes.length > 0">
+      <h2 class="section-title">Últimas sessões</h2>
+      <div class="divider-line"></div>
+      <div class="sessoes-list">
+        <div class="sessao-item" *ngFor="let s of ultimasSessoes">
+          <div class="sessao-left">
+            <span class="sessao-metodo">{{ s.metodo }}</span>
+            <span class="sessao-notas">{{ s.notas }}</span>
+          </div>
+          <div class="sessao-right">
+            <span class="sessao-duracao">{{ s.duracao }} min</span>
+            <span class="sessao-data">{{ s.data }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  </div>

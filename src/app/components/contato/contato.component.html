@@ -1,0 +1,120 @@
+<div class="page-container">
+    <p class="page-subtitle">Fale conosco — adoramos conversar sobre idiomas</p>
+    <h1 class="page-title">Contato</h1>
+    <div class="divider-line"></div>
+  
+    <div class="contato-layout">
+  
+      <aside class="info-col">
+        <div class="info-card card">
+          <h2>Entre em contato</h2>
+          <p>Tem uma sugestão, dúvida ou encontrou algum problema? Envie uma mensagem — nossa equipe responde em até 48 horas.</p>
+          <div class="info-itens">
+            <div class="info-item" *ngFor="let info of infos">
+              <span class="info-icone">{{ info.icone }}</span>
+              <div>
+                <span class="info-titulo">{{ info.titulo }}</span>
+                <span class="info-valor">{{ info.valor }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="info-cita">
+            <em>"O limite de um idioma é o limite do seu mundo."</em>
+            <span>— Ludwig Wittgenstein</span>
+          </div>
+        </div>
+      </aside>
+  
+      <main class="form-col">
+  
+        <div class="sucesso-banner card" *ngIf="enviado">
+          <span class="sucesso-icone">✅</span>
+          <div>
+            <strong>Mensagem enviada!</strong>
+            <p>Obrigado pelo contato. Retornaremos em breve.</p>
+          </div>
+        </div>
+  
+        <div class="form-card card" *ngIf="!enviado">
+          <h2 class="form-titulo">Enviar mensagem</h2>
+          <form [formGroup]="form" (ngSubmit)="enviar()">
+            <div class="form-row">
+              <mat-form-field appearance="fill">
+                <mat-label>Seu nome</mat-label>
+                <input matInput formControlName="nome" placeholder="Como devemos te chamar?">
+                <mat-icon matPrefix>person</mat-icon>
+                <mat-error *ngIf="form.get('nome')?.hasError('required')">Nome obrigatório</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>Seu e-mail</mat-label>
+                <input matInput formControlName="email" placeholder="seu@email.com" type="email">
+                <mat-icon matPrefix>email</mat-icon>
+                <mat-error *ngIf="form.get('email')?.hasError('required')">E-mail obrigatório</mat-error>
+                <mat-error *ngIf="form.get('email')?.hasError('email')">E-mail inválido</mat-error>
+              </mat-form-field>
+            </div>
+            <mat-form-field appearance="fill">
+              <mat-label>Assunto</mat-label>
+              <mat-select formControlName="assunto">
+                <mat-option *ngFor="let a of assuntos" [value]="a">{{ a }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Mensagem</mat-label>
+              <textarea matInput formControlName="mensagem" rows="5"
+                placeholder="Descreva sua dúvida ou sugestão..."></textarea>
+              <mat-error *ngIf="form.get('mensagem')?.hasError('required')">Mensagem obrigatória</mat-error>
+              <mat-error *ngIf="form.get('mensagem')?.hasError('minlength')">Mínimo 10 caracteres</mat-error>
+            </mat-form-field>
+            <div class="form-actions">
+              <button type="submit" mat-raised-button class="btn-primary" [disabled]="form.invalid || enviando">
+                <mat-icon>send</mat-icon>
+                {{ enviando ? 'Enviando...' : 'Enviar mensagem' }}
+              </button>
+            </div>
+          </form>
+        </div>
+  
+        <div class="admin-section">
+          <button mat-stroked-button class="btn-ghost" (click)="toggleMensagens()">
+            <mat-icon>{{ mostrarMensagens ? 'expand_less' : 'inbox' }}</mat-icon>
+            {{ mostrarMensagens ? 'Ocultar mensagens' : 'Ver mensagens recebidas' }}
+          </button>
+  
+          <div class="mensagens-painel" *ngIf="mostrarMensagens">
+            <div class="mensagens-header">
+              <h3>Mensagens recebidas</h3>
+              <button mat-icon-button (click)="recarregarMensagens()" matTooltip="Recarregar">
+                <mat-icon>refresh</mat-icon>
+              </button>
+            </div>
+  
+            <mat-progress-bar mode="indeterminate" color="warn" *ngIf="carregandoMensagens"></mat-progress-bar>
+  
+            <div class="mensagem-item" *ngFor="let m of mensagens">
+              <div class="mensagem-top">
+                <div class="mensagem-remetente">
+                  <strong>{{ m.nome }}</strong>
+                  <span>{{ m.email }}</span>
+                </div>
+                <div class="mensagem-meta">
+                  <span class="mensagem-data">{{ m.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+                  <button mat-icon-button class="btn-danger" (click)="deletarMensagem(m.id)" matTooltip="Remover">
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                </div>
+              </div>
+              <span class="mensagem-assunto">{{ m.assunto }}</span>
+              <p class="mensagem-texto">{{ m.mensagem }}</p>
+            </div>
+  
+            <div class="empty-state" *ngIf="!carregandoMensagens && mensagens.length === 0">
+              <span>📭</span>
+              <p>Nenhuma mensagem recebida ainda.</p>
+            </div>
+          </div>
+        </div>
+  
+      </main>
+    </div>
+  </div>
